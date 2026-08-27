@@ -70,33 +70,43 @@ sudo ./wdt_ct_oss -l /dev/hidraw0 -j firmware.bin
 
 # Update with debug output
 sudo ./wdt_ct_oss -d -v firmware.bin
-</code></pre><hr><h1>13. Typical Firmware Update Workflow</h1><p>A typical firmware update can be performed as follows:</p><pre><code class="language-text">Connect Touch Device
+</code></pre><hr><h1>13. Typical Firmware Update Workflow</h1><p>A typical firmware update can be performed as follows:</p><pre><code class="language-text">Before updating the firmware, wdt_ct_oss checks that:
+
+The firmware file version is greater than the current device firmware version.
+The Project Part Number in the firmware file is the same as the Project Part Number of the connected device.
+
+The firmware update is performed only when both conditions are satisfied.
+
+A typical firmware update can be performed as follows:
+
+Connect Touch Device
         |
         v
 Check Device Information
         |
         v
-Update Firmware
+Check Firmware Version
         |
         v
-Verify Firmware
+Check Project Part Number
         |
-        v
-Check Device Information
-        |
-        v
-Device Ready
-</code></pre><p>Example:</p><pre><code class="language-bash"># 1. Check the device
-sudo ./wdt_ct_oss -s
-
-# 2. Update firmware
-sudo ./wdt_ct_oss -v firmware.bin
-
-# 3. Verify firmware
-sudo ./wdt_ct_oss -j firmware.bin
-
-# 4. Check device information again
-sudo ./wdt_ct_oss -s
+        +----------------------------+
+        |                            |
+        | Compatible?                |
+        |                            |
+       No                           Yes
+        |                            |
+        v                            v
+   Stop Update                 Update Firmware
+                                     |
+                                     v
+                              Verify Firmware
+                                     |
+                                     v
+                           Check Device Information
+                                     |
+                                     v
+                                Device Ready
 </code></pre><hr><h1>14. Usage Reference</h1><pre><code class="language-text">wdt_ct_oss 1.0.9
 
 Usage: ./wdt_ct_oss [OPTIONS] [FW_FILE|SUB-ARG]
