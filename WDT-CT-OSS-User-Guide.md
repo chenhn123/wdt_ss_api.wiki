@@ -73,7 +73,7 @@ sudo ./wdt_ct_oss -d -v firmware.bin
 </code></pre><hr><h1>13. Typical Firmware Update Workflow</h1><p>A typical firmware update can be performed as follows:</p><pre><code class="language-text">Before updating the firmware, wdt_ct_oss checks that:
 
 The firmware file version is greater than the current device firmware version.
-The Project Part Number in the firmware file is the same as the Project Part Number of the connected device.
+The Project Hardware ID in the firmware file is the same as the Project Hardware ID of the connected device.
 
 The firmware update is performed only when both conditions are satisfied.
 
