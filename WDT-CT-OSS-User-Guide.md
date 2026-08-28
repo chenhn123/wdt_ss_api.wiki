@@ -70,10 +70,10 @@ sudo ./wdt_ct_oss -l /dev/hidraw0 -j firmware.bin
 
 # Update with debug output
 sudo ./wdt_ct_oss -d -v firmware.bin
-</code></pre><hr><h1>13. Typical Firmware Update Workflow</h1><p>A typical firmware update can be performed as follows:</p><pre><code class="language-text">Before updating the firmware, wdt_ct_oss checks that:
+</code></pre><hr><h1>13. Typical Firmware Update Workflow</h1><p>A typical firmware update can be performed as follows:</p><pre><code class="language-text">Before updating the firmware, wdt_ct_oss performs the following compatibility checks:
 
-The firmware file version is greater than the current device firmware version.
-The Project Hardware ID in the firmware file is the same as the Project Hardware ID of the connected device.
+The Hardware ID in the firmware file must match the Hardware ID of the connected device.
+The firmware file version must be greater than the current device firmware version.
 
 The firmware update is performed only when both conditions are satisfied.
 
@@ -82,31 +82,28 @@ A typical firmware update can be performed as follows:
 Connect Touch Device
         |
         v
-Check Device Information
+Check Hardware ID
+        |
+        +----------------------+
+        |                      |
+      Match                 Mismatch
+        |                      |
+        v                      v
+Compare Firmware Version   Stop Update
+        |
+        +----------------------+
+        |                      |
+ FW File Version >             |
+ Device Version?               |
+        |                      |
+       Yes                     No
+        |                      |
+        v                      v
+Update Firmware           Skip Update
         |
         v
-Check Firmware Version
-        |
-        v
-Check Project Part Number
-        |
-        +----------------------------+
-        |                            |
-        | Compatible?                |
-        |                            |
-       No                           Yes
-        |                            |
-        v                            v
-   Stop Update                 Update Firmware
-                                     |
-                                     v
-                              Verify Firmware
-                                     |
-                                     v
-                           Check Device Information
-                                     |
-                                     v
-                                Device Ready
+   Device Ready
+
 </code></pre><hr><h1>14. Usage Reference</h1><pre><code class="language-text">wdt_ct_oss 1.0.9
 
 Usage: ./wdt_ct_oss [OPTIONS] [FW_FILE|SUB-ARG]
